@@ -112,40 +112,79 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        if (Course::count() === 0) {
-            Course::create([
-                'title' => '৪৭তম বিসিএস প্রিলিমিনারি কমপ্লিট ব্যাচ',
+        if (Course::count() < 4) {
+            Course::updateOrCreate(['title' => '৪৭তম বিসিএস প্রিলিমিনারি কমপ্লিট ব্যাচ'], [
                 'instructor' => 'ড. আরিফুল ইসলাম',
                 'price' => 3500,
                 'discount_price' => 1990,
                 'starts_at' => now()->addDays(5),
             ]);
-            Course::create([
-                'title' => 'ব্যাংক জব ম্যাথ ও ইংলিশ স্পেশাল',
+            Course::updateOrCreate(['title' => 'ব্যাংক জব ম্যাথ ও ইংলিশ স্পেশাল'], [
                 'instructor' => 'তানভীর আহমেদ',
                 'price' => 2500,
                 'discount_price' => 1490,
                 'starts_at' => now()->addDays(10),
             ]);
+            Course::updateOrCreate(['title' => 'প্রাইমারি সহকারী শিক্ষক সুপার ব্যাচ'], [
+                'instructor' => 'ফারহানা আক্তার',
+                'price' => 2000,
+                'discount_price' => 1190,
+                'starts_at' => now()->addDays(12),
+            ]);
+            Course::updateOrCreate(['title' => 'NTRCA নিবন্ধন স্পেশাল ক্র্যাশ কোর্স'], [
+                'instructor' => 'মাহমুদুল হাসান',
+                'price' => 2200,
+                'discount_price' => 1290,
+                'starts_at' => now()->addDays(15),
+            ]);
         }
 
-        if (Book::count() === 0) {
-            Book::create([
-                'title' => 'এক্সাম প্যাড বিসিএস ডাইজেস্ট ২০২৬',
+        if (Book::count() < 4) {
+            Book::updateOrCreate(['title' => 'এক্সাম প্যাড বিসিএস ডাইজেস্ট ২০২৬'], [
                 'author' => 'এক্সাম প্যাড রিসার্চ টিম',
                 'price' => 650,
                 'discount_price' => 480,
                 'stock' => 120,
                 'description' => 'বিসিএস প্রিলিমিনারি পূর্ণাঙ্গ প্রস্তুতির জন্য সেরা ডাইজেস্ট।',
             ]);
+            Book::updateOrCreate(['title' => 'ব্যাংক জব ম্যাথ মাস্টার'], [
+                'author' => 'তানভীর আহমেদ',
+                'price' => 550,
+                'discount_price' => 390,
+                'stock' => 85,
+                'description' => 'ব্যাংক নিয়োগ পরীক্ষার জন্য শর্টকাট ও বিস্তারিত গণিত সমাধান।',
+            ]);
+            Book::updateOrCreate(['title' => 'প্রাইমারি ও NTRCA প্রশ্নব্যাংক'], [
+                'author' => 'এক্সাম প্যাড পাবলিকেশন্স',
+                'price' => 480,
+                'discount_price' => 340,
+                'stock' => 150,
+                'description' => 'বিগত ২০ বছরের প্রশ্ন ও ব্যাখ্যাসহ পূর্ণাঙ্গ সমাধান।',
+            ]);
+            Book::updateOrCreate(['title' => 'ইংলিশ গ্রামার ও ভোকাবুলারি হ্যাকস'], [
+                'author' => 'ড. আরিফুল ইসলাম',
+                'price' => 420,
+                'discount_price' => 299,
+                'stock' => 95,
+                'description' => 'বিসিএস ও ব্যাংক ইংলিশ প্রস্তুতির জন্য সহজবোধ্য গাইড।',
+            ]);
         }
 
-        if (Circular::count() === 0) {
-            Circular::create([
-                'title' => 'সিনিয়র অফিসার (সাধারণ) নিয়োগ বিজ্ঞপ্তি',
+        if (Circular::count() < 3) {
+            Circular::updateOrCreate(['title' => 'সিনিয়র অফিসার (সাধারণ) নিয়োগ বিজ্ঞপ্তি'], [
                 'organization' => 'সোনালী ব্যাংক পিএলসি',
                 'deadline' => now()->addDays(18),
                 'details' => 'স্নাতকোত্তর পাস প্রার্থীরা আবেদন করতে পারবেন।',
+            ]);
+            Circular::updateOrCreate(['title' => '৪৭তম বিসিএস নিয়োগ বিজ্ঞপ্তি'], [
+                'organization' => 'বাংলাদেশ সরকারি কর্ম কমিশন (BPSC)',
+                'deadline' => now()->addDays(25),
+                'details' => 'বিভিন্ন ক্যাডারে ৩,৪৮৭টি শূন্য পদে নিয়োগ।',
+            ]);
+            Circular::updateOrCreate(['title' => 'সরকারি প্রাথমিক বিদ্যালয় সহকারী শিক্ষক নিয়োগ'], [
+                'organization' => 'প্রাথমিক শিক্ষা অধিদপ্তর',
+                'deadline' => now()->addDays(30),
+                'details' => 'স্নাতক পাস প্রার্থীরা অনলাইনে আবেদন করতে পারবেন।',
             ]);
         }
 
@@ -204,11 +243,20 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        if (Notice::count() === 0) {
-            Notice::create([
-                'title' => 'লাইভ মডেল টেস্ট সময়সূচি প্রকাশিত',
+        if (Notice::count() < 3) {
+            Notice::updateOrCreate(['title' => 'লাইভ মডেল টেস্ট সময়সূচি প্রকাশিত'], [
                 'body' => 'আগামী শুক্রবার রাত ৯টায় ৪৭তম বিসিএস স্পেশাল লাইভ মডেল টেস্ট অনুষ্ঠিত হবে।',
                 'type' => 'exam',
+                'published_at' => now(),
+            ]);
+            Notice::updateOrCreate(['title' => 'নতুন কারেন্ট অ্যাফেয়ার্স PDF আপলোড'], [
+                'body' => 'চলতি মাসের গুরুত্বপূর্ণ সাধারণ জ্ঞান ও সাম্প্রতিক তথ্যের PDF নোট যুক্ত করা হয়েছে।',
+                'type' => 'general',
+                'published_at' => now(),
+            ]);
+            Notice::updateOrCreate(['title' => 'বই অর্ডারে বিশেষ ফ্রি ডেলিভারি অফার'], [
+                'body' => '১০০০ টাকার বেশি বই অর্ডার করলে সারা দেশে সম্পূর্ণ ফ্রি হোম ডেলিভারি।',
+                'type' => 'urgent',
                 'published_at' => now(),
             ]);
         }
@@ -231,13 +279,30 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        if (Video::count() === 0) {
-            Video::create([
-                'title' => 'বিসিএস প্রিলি ৩০ দিনের মাস্টারপ্ল্যান',
+        if (Video::count() < 4) {
+            Video::updateOrCreate(['title' => 'বিসিএস প্রিলি ৩০ দিনের মাস্টারপ্ল্যান'], [
                 'youtube_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
                 'category_id' => $bcs?->id,
                 'duration' => '18:45',
                 'sort_order' => 1,
+            ]);
+            Video::updateOrCreate(['title' => 'ব্যাংক ম্যাথ শর্টকাট টেকনিক (পর্ব-১)'], [
+                'youtube_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                'category_id' => $bcs?->id,
+                'duration' => '24:10',
+                'sort_order' => 2,
+            ]);
+            Video::updateOrCreate(['title' => 'বাংলা ব্যাকরণ: সমাস ও সন্ধি সহজ সমাধান'], [
+                'youtube_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                'category_id' => $bcs?->id,
+                'duration' => '15:30',
+                'sort_order' => 3,
+            ]);
+            Video::updateOrCreate(['title' => 'ইংরেজি ভোকাবুলারি মনে রাখার জাদুকরী কৌশল'], [
+                'youtube_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                'category_id' => $bcs?->id,
+                'duration' => '21:00',
+                'sort_order' => 4,
             ]);
         }
 

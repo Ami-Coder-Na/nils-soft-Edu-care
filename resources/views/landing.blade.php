@@ -24,13 +24,13 @@
             --green: #10b981;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; overflow-x: clip; }
         body {
             font-family: 'Baloo Da 2', 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, sans-serif;
             background: var(--bg);
             color: var(--ink);
             line-height: 1.55;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
         a { color: inherit; text-decoration: none; }
         .container { width: 100%; max-width: 1380px; margin: 0 auto; padding: 0 24px; }
@@ -69,7 +69,7 @@
         /* Navbar */
         .nav {
             background: #fff;
-            border-bottom: 1px solid var(--line);
+            
             position: sticky;
             top: 0;
             z-index: 50;
@@ -548,10 +548,12 @@
             gap: 10px;
         }
 
+        .reveal { opacity: 0; transform: translateY(26px); transition: opacity .65s ease, transform .65s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
         @media (max-width: 960px) {
             .hero-grid, .bento-cats, .grid-4, .grid-3, .grid-2, .stats-box, .footer-grid { grid-template-columns: 1fr; }
             .nav-links { display: none; }
-            .stat-item { border-right: none; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+            .stat-item { border-right: none;  padding-bottom: 10px; }
         }
     </style>
 </head>
@@ -604,10 +606,6 @@
             </div>
         </div>
         <div class="nav-actions">
-            <a href="{{ route('admin.dashboard') }}" class="btn btn-orange">
-                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
-                অ্যাডমিন প্যানেল
-            </a>
             <a href="{{ route('admin.login') }}" class="btn btn-navy">
                 <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
                 লগইন
@@ -716,7 +714,7 @@
     </div>
 </section>
 
-<section id="courses" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="courses" style="background:#fff;">
 
 <section id="categories">
     <div class="container">
@@ -749,7 +747,7 @@
     </div>
 </section>
 
-<section id="books" style="background:#f8fafc;border-bottom:1px solid var(--line)">
+<section id="books" style="background:#f8fafc;">
     <div class="container">
         <div class="sec-header-row">
             <div>
@@ -785,7 +783,7 @@
     </div>
 </section>
 
-<section id="guideline" style="background:#ffffff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="guideline" style="background:#ffffff;">
     <div class="container">
         <div class="sec-head-center" style="margin-bottom:26px">
             <span class="sec-pill" style="background:rgba(99,102,241,0.1);color:#4f46e5">🎯 জব গাইডলাইন</span>
@@ -839,7 +837,7 @@
     </div>
 </section>
 
-<section id="courses" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="courses" style="background:#fff;">
     <div class="container">
         <div class="sec-header-row">
             <div>
@@ -875,7 +873,7 @@
     </div>
 </section>
 
-<section id="courses" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="courses" style="background:#fff;">
 
 <section id="circulars">
     <div class="container">
@@ -937,42 +935,9 @@
     </div>
 </section>
 
-<section id="courses" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="courses" style="background:#fff;">
 
-<section id="videos" style="background:#ffffff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-    <div class="container">
-        <div class="sec-header-row">
-            <div>
-                <span class="sec-pill" style="background:rgba(239,68,68,0.1);color:#ef4444">ভিডিও ক্লাস</span>
-                <h2>জনপ্রিয় ভিডিও টিউটোরিয়াল</h2>
-            </div>
-            <a href="#plans" class="see-all">সব ভিডিও →</a>
-        </div>
-        <div class="grid-4">
-            @foreach($videos as $video)
-                <a href="{{ $video->youtube_url }}" target="_blank" class="showcase-card" style="text-decoration:none">
-                    <div class="showcase-top" style="height:165px">
-                        <img src="{{ $video->thumbnail_url ?: asset('images/hero-banner-2.jpg') }}" alt="{{ $video->title }}">
-                        <div style="position:absolute;inset:0;display:grid;place-items:center;z-index:2">
-                            <span style="width:48px;height:48px;border-radius:50%;background:rgba(255,109,0,0.92);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,0.3)">
-                                <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </span>
-                        </div>
-                        @if($video->duration)
-                            <span style="position:absolute;bottom:10px;right:10px;z-index:2;background:rgba(10,23,56,0.85);color:#fff;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px">{{ $video->duration }}</span>
-                        @endif
-                    </div>
-                    <div class="showcase-body">
-                        <h3 style="font-size:16px;font-weight:700;color:var(--ink);line-height:1.4">{{ $video->title }}</h3>
-                        <small style="color:var(--brand);font-weight:700;margin-top:8px;display:inline-block">ভিডিও দেখুন →</small>
-                    </div>
-                </a>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-<section id="videos" style="background:#ffffff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="videos" style="background:#ffffff;">
     <div class="container">
         <div class="sec-header-row">
             <div>
@@ -1033,9 +998,9 @@
     </div>
 </section>
 
-<section id="courses" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="courses" style="background:#fff;">
 
-<section id="plans" style="background:radial-gradient(700px 320px at 50% 0%,rgba(255,109,0,0.06),transparent),#f8fafc;border-top:1px solid var(--line);padding:48px 0 32px">
+<section id="plans" style="background:radial-gradient(700px 320px at 50% 0%,rgba(255,109,0,0.06),transparent),#f8fafc;padding:48px 0 32px">
     <div class="container">
         <div class="sec-head-center" style="max-width:760px">
             <h2 style="font-size:34px;font-weight:800;margin-bottom:8px">
@@ -1074,7 +1039,7 @@
                         <h3 style="font-size:19px;font-weight:800;color:var(--ink);margin-bottom:6px">{{ $plan->name }}</h3>
                         <p style="font-size:13px;color:var(--muted);margin-bottom:16px">সকল লাইভ + আর্কাইভ এক্সাম ও প্রিমিয়াম সার্ভিস</p>
 
-                        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px;padding-bottom:14px;">
                             <div style="font-size:26px;font-weight:800;color:{{ $acc[0] }}">
                                 {{ $plan->price == 0 ? 'ফ্রি' : '৳'.$plan->price }}
                             </div>
@@ -1107,9 +1072,9 @@
     </div>
 </section>
 
-<section id="courses" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="courses" style="background:#fff;">
 
-<section id="faq" style="background:#f8fafc;border-top:1px solid var(--line);padding:36px 0 56px">
+<section id="faq" style="background:#f8fafc;padding:36px 0 56px">
     <div class="container" style="max-width:860px">
         <div class="sec-head-center">
             <span class="sec-pill">প্রশ্নোত্তর</span>
@@ -1137,9 +1102,9 @@
     </div>
 </section>
 
-<section id="courses" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="courses" style="background:#fff;">
 
-<footer style="background:#ffffff;color:#475569;padding:64px 0 28px;margin-top:0;border-top:1px solid var(--line)">
+<footer style="background:#ffffff;color:#475569;padding:44px 0 16px;margin-top:0;">
     <div class="container">
         <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:32px;margin-bottom:44px">
             <div>
@@ -1191,7 +1156,7 @@
             </div>
         </div>
 
-        <div style="background:linear-gradient(90deg,rgba(255,109,0,0.06),#f8fafc);border:1px solid var(--line);border-radius:18px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:30px">
+        <div style="background:linear-gradient(90deg,rgba(255,109,0,0.06),#f8fafc);border:1px solid var(--line);border-radius:18px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:20px">
             <div>
                 <h4 style="color:var(--ink);font-size:17px;margin-bottom:4px">নিউজলেটার সাবস্ক্রাইব করুন</h4>
                 <p style="font-size:13.5px;color:#64748b">সর্বশেষ চাকরির খবর, প্রস্তুতির গাইড এবং বিশেষ অফার সরাসরি আপনার ইনবক্সে।</p>
@@ -1202,7 +1167,7 @@
             </div>
         </div>
 
-        <div class="footer-bottom" style="border-top:1px solid var(--line);padding-top:20px;color:#64748b">
+        <div class="footer-bottom" style="padding-top:14px;color:#64748b">
             <div style="display:flex;gap:20px;flex-wrap:wrap">
                 <span>📞 01700-000000</span>
                 <span>✉️ contact@educare.com</span>
@@ -1212,7 +1177,30 @@
     </div>
 </footer>
 
+<button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="উপরে যান"
+    style="position:fixed;bottom:28px;right:28px;z-index:60;width:46px;height:46px;border-radius:50%;border:none;background:linear-gradient(135deg,#ff6d00,#ff8f00);color:#fff;display:none;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(255,109,0,0.35);transition:.2s">
+    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+</button>
+
 <script>
+    (function () {
+        const targets = document.querySelectorAll('section, .stats-wrap');
+        targets.forEach(el => el.classList.add('reveal'));
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    io.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.08 });
+        targets.forEach(el => io.observe(el));
+    })();
+
+    window.addEventListener('scroll', function () {
+        const btn = document.getElementById('scrollTopBtn');
+        if (btn) btn.style.display = window.scrollY > 300 ? 'grid' : 'none';
+    });
     function selectGuide(name, btn) {
         document.getElementById('guidePill').textContent = name + ' প্রস্তুতি';
         document.getElementById('guideTitle').textContent = name + ' প্রস্তুতি যেভাবে শুরু করবেন';
