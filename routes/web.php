@@ -1,0 +1,65 @@
+<?php
+
+use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ModuleController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\QuestionController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\LandingController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/guideline/bcs-preparation', [LandingController::class, 'bcsGuide'])->name('guideline.bcs');
+
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+
+    Route::middleware(['auth', 'admin'])->group(function () {
+        Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+        Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+        // Questions
+        Route::get('/questions', [QuestionController::class, 'index'])->name('questions.index');
+        Route::post('/questions', [QuestionController::class, 'store'])->name('questions.store');
+        Route::put('/questions/{question}', [QuestionController::class, 'update'])->name('questions.update');
+        Route::delete('/questions/{question}', [QuestionController::class, 'destroy'])->name('questions.destroy');
+        Route::get('/questions/export', [QuestionController::class, 'export'])->name('questions.export');
+
+        // Orders
+        Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+        Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.status');
+
+        // Reports & Feedback
+        Route::get('/reports', [ReportController::class, 'reports'])->name('reports.index');
+        Route::patch('/reports/{report}', [ReportController::class, 'resolveReport'])->name('reports.resolve');
+        Route::get('/feedback', [ReportController::class, 'feedback'])->name('feedback.index');
+
+        // Users
+        Route::get('/users', [UserController::class, 'index'])->name('users.index');
+        Route::patch('/users/{user}/toggle', [UserController::class, 'toggleActive'])->name('users.toggle');
+        Route::patch('/users/{user}/role', [UserController::class, 'updateRole'])->name('users.role');
+
+        // Settings, Catalog, Layout, Push
+        Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
+        Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
+        Route::get('/catalog', [SettingController::class, 'catalog'])->name('catalog.index');
+        Route::get('/layout', [SettingController::class, 'layout'])->name('layout.index');
+        Route::get('/push', [SettingController::class, 'push'])->name('push.index');
+        Route::post('/push', [SettingController::class, 'sendPush'])->name('push.send');
+
+        // Unified CRUD Modules (slides, videos, circulars, notes, sets, courses, stories, books, notices, mentors, plans, exams)
+        Route::get('/m/{module}', [ModuleController::class, 'index'])
+            ->where('module', 'slides|videos|circulars|notes|sets|courses|stories|books|notices|mentors|plans|exams')
+            ->name('module.index');
+        Route::post('/m/{module}', [ModuleController::class, 'store'])
+            ->where('module', 'slides|videos|circulars|notes|sets|courses|stories|books|notices|mentors|plans|exams')
+            ->name('module.store');
+        Route::delete('/m/{module}/{id}', [ModuleController::class, 'destroy'])
+            ->where('module', 'slides|videos|circulars|notes|sets|courses|stories|books|notices|mentors|plans|exams')
+            ->name('module.destroy');
+    });
+});
