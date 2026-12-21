@@ -15,7 +15,11 @@ class AppSetting extends Model
 
     public static function getValue(string $key, mixed $default = null): mixed
     {
-        return static::where('key', $key)->value('value') ?? $default;
+        try {
+            return static::where('key', $key)->value('value') ?? $default;
+        } catch (\Throwable $e) {
+            return $default;
+        }
     }
 
     public static function setValue(string $key, mixed $value): self
