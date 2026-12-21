@@ -1104,7 +1104,7 @@
 
 <section id="courses" style="background:#fff;">
 
-<footer style="background:#ffffff;color:#475569;padding:44px 0 16px;margin-top:0;">
+<footer style="background:#ffffff;color:#475569;padding:44px 0 12px;margin-top:0;margin-bottom:0;">
     <div class="container">
         <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:32px;margin-bottom:44px">
             <div>
