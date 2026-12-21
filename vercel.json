@@ -18,6 +18,7 @@
   ],
   "outputDirectory": "public",
   "env": {
+    "APP_KEY": "base64:i/8GJybIeqB2A1WE6z0dBkPZJLKhy2QG2WSlTvnNWDY=",
     "APP_ENV": "production",
     "APP_DEBUG": "false",
     "APP_CONFIG_CACHE": "/tmp/config.php",
