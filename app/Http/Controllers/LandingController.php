@@ -48,10 +48,10 @@ class LandingController extends Controller
             new Fluent(['id' => 4, 'title' => 'সাধারণ জ্ঞান ও সাম্প্রতিক বিশ্ব', 'author' => 'এডু কেয়ার টিম', 'price' => 180, 'cover' => '/images/hero-banner-2.jpg', 'image' => '/images/hero-banner-2.jpg']),
         ]);
         $circulars = collect([
-            new Fluent(['id' => 1, 'title' => 'বাংলাদেশ ব্যাংক সহকারী পরিচালক নিয়োগ বিজ্ঞপ্তি', 'organization' => 'বাংলাদেশ ব্যাংক', 'deadline' => '২০২৬-১২-৩০', 'published_at' => '২০২৬-১২-১৫']),
-            new Fluent(['id' => 2, 'title' => '৪৭তম বিসিএস পরীক্ষার সময়সূচি প্রকাশ', 'organization' => 'পিএসসি (BPSC)', 'deadline' => '২০২৭-০১-১৫', 'published_at' => '২০২৬-১২-১৮']),
-            new Fluent(['id' => 3, 'title' => 'প্রাথমিক সহকারী শিক্ষক নিয়োগ ২০২৬', 'organization' => 'প্রাথমিক শিক্ষা অধিদপ্তর', 'deadline' => '২০২৭-০১-১০', 'published_at' => '২০২৬-১২-১০']),
-            new Fluent(['id' => 4, 'title' => '১৮তম শিক্ষক নিবন্ধন চূড়ান্ত ফলাফল', 'organization' => 'NTRCA', 'deadline' => '২০২৬-১২-২৮', 'published_at' => '২০২৬-১২-১২']),
+            new Fluent(['id' => 1, 'title' => 'বাংলাদেশ ব্যাংক সহকারী পরিচালক নিয়োগ বিজ্ঞপ্তি', 'organization' => 'বাংলাদেশ ব্যাংক', 'deadline' => now()->addDays(10), 'published_at' => now()->subDays(5)]),
+            new Fluent(['id' => 2, 'title' => '৪৭তম বিসিএস পরীক্ষার সময়সূচি প্রকাশ', 'organization' => 'পিএসসি (BPSC)', 'deadline' => now()->addDays(25), 'published_at' => now()->subDays(2)]),
+            new Fluent(['id' => 3, 'title' => 'প্রাথমিক সহকারী শিক্ষক নিয়োগ ২০২৬', 'organization' => 'প্রাথমিক শিক্ষা অধিদপ্তর', 'deadline' => now()->addDays(20), 'published_at' => now()->subDays(8)]),
+            new Fluent(['id' => 4, 'title' => '১৮তম শিক্ষক নিবন্ধন চূড়ান্ত ফলাফল', 'organization' => 'NTRCA', 'deadline' => now()->addDays(7), 'published_at' => now()->subDays(6)]),
         ]);
         $stories = collect([
             new Fluent(['id' => 1, 'name' => 'আরিফুল ইসলাম', 'designation' => '৪৪তম বিসিএস (প্রশাসন)', 'quote' => 'নিয়মিত মডেল টেস্ট এবং ভুল বিশ্লেষণ আমাকে প্রিলি ও লিখিত উভয় পরীক্ষায় এগিয়ে রেখেছে।', 'avatar' => '/images/logo.png', 'image' => '/images/logo.png']),
