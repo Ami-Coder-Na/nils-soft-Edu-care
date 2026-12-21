@@ -714,8 +714,6 @@
     </div>
 </section>
 
-<section id="courses" style="background:#fff;">
-
 <section id="categories">
     <div class="container">
         <div class="sec-head-center">
@@ -873,8 +871,6 @@
     </div>
 </section>
 
-<section id="courses" style="background:#fff;">
-
 <section id="circulars">
     <div class="container">
         <div class="sec-header-row">
@@ -934,8 +930,6 @@
         </div>
     </div>
 </section>
-
-<section id="courses" style="background:#fff;">
 
 <section id="videos" style="background:#ffffff;">
     <div class="container">
@@ -997,8 +991,6 @@
         </div>
     </div>
 </section>
-
-<section id="courses" style="background:#fff;">
 
 <section id="plans" style="background:radial-gradient(700px 320px at 50% 0%,rgba(255,109,0,0.06),transparent),#f8fafc;padding:48px 0 32px">
     <div class="container">
@@ -1072,8 +1064,6 @@
     </div>
 </section>
 
-<section id="courses" style="background:#fff;">
-
 <section id="faq" style="background:#f8fafc;padding:36px 0 56px">
     <div class="container" style="max-width:860px">
         <div class="sec-head-center">
@@ -1101,8 +1091,6 @@
         </div>
     </div>
 </section>
-
-<section id="courses" style="background:#fff;">
 
 <footer style="background:#ffffff;color:#475569;padding:44px 0 12px;margin-top:0;margin-bottom:0;">
     <div class="container">
