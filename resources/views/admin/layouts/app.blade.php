@@ -13,7 +13,10 @@
         body{font-family:'Segoe UI','Noto Sans Bengali','Kalpurush',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14.5px;line-height:1.5;display:flex;min-height:100vh}
         a{color:inherit;text-decoration:none}
         button,input,select,textarea{font:inherit;color:inherit}
-        .sidebar{width:260px;background:var(--side);color:#dce3f2;display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
+        .sidebar{width:260px;background:linear-gradient(180deg,var(--side),var(--side2));color:#dce3f2;display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:30;transition:transform .25s}
+        .sidebar-toggle{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:16px}
+        .backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:25}
+        .backdrop.show{display:block}
         .brand{padding:20px;border-bottom:1px solid rgba(255,255,255,.08);font-size:22px;font-weight:800;color:var(--brand)}
         .brand small{display:block;font-size:12px;color:#93a0ba;font-weight:500}
         .nav-group{padding:12px 16px 4px;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#7e8aa6;font-weight:700}
@@ -50,11 +53,22 @@
         .alert.bad{background:rgba(229,72,77,.12);color:var(--bad);border:1px solid rgba(229,72,77,.25)}
         .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
         .sp{flex:1}
-        @media(max-width:900px){.sidebar{display:none}}
+        @media(max-width:900px){
+            .sidebar{position:fixed;left:0;top:0;transform:translateX(-100%)}
+            .sidebar.open{transform:translateX(0)}
+            .sidebar-toggle{display:inline-flex;align-items:center;justify-content:center}
+        }
     </style>
+    <script>
+        (function(){
+            const t = localStorage.getItem('admin_theme');
+            if(t) document.documentElement.dataset.theme = t;
+        })();
+    </script>
 </head>
 <body>
-<aside class="sidebar">
+<div class="backdrop" id="sidebarBackdrop" onclick="document.getElementById('adminSidebar').classList.remove('open');this.classList.remove('show')"></div>
+<aside class="sidebar" id="adminSidebar">
     <div class="brand" style="display:flex;align-items:center;gap:10px">
         <img src="{{ asset('images/logo.png') }}" alt="Exam Pad" style="height:34px;width:auto;border-radius:8px;object-fit:contain">
         <div>Exam Pad <small>Edu Care অ্যাডমিন প্যানেল</small></div>
@@ -93,11 +107,14 @@
 
 <div class="main">
     <header class="topbar">
-        <div><strong>@yield('title', 'ড্যাশবোর্ড')</strong></div>
+        <div style="display:flex;align-items:center;gap:10px">
+            <button type="button" class="sidebar-toggle" onclick="document.getElementById('adminSidebar').classList.toggle('open');document.getElementById('sidebarBackdrop').classList.toggle('show')">☰</button>
+            <strong>@yield('title', 'ড্যাশবোর্ড')</strong>
+        </div>
         <div style="display:flex;align-items:center;gap:10px">
             <a href="{{ route('landing') }}" target="_blank" class="btn sm">🌐 ল্যান্ডিং পেজ</a>
-            <button type="button" class="btn sm" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">🌓 থিম</button>
-            <span class="badge">{{ auth()->user()->name }} ({{ auth()->user()->role }})</span>
+            <button type="button" class="btn sm" onclick="const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';localStorage.setItem('admin_theme',d.dataset.theme)">🌓 থিম</button>
+            <span class="badge">{{ auth()->user()->name ?? session('admin_user.name', 'Admin') }} ({{ auth()->user()->role ?? session('admin_user.role', 'super') }})</span>
             <form method="POST" action="{{ route('admin.logout') }}">
                 @csrf
                 <button type="submit" class="btn sm danger">লগআউট</button>

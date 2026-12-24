@@ -10,9 +10,21 @@ class EnsureAdminRole
 {
     public function handle(Request $request, Closure $next): Response
     {
+        if ($request->session()->get('admin_logged_in') === true) {
+            return $next($request);
+        }
+
         $user = $request->user();
 
-        if (! $user || ! $user->is_active || ! in_array($user->role, ['super', 'admin', 'editor'], true)) {
+        if (! $user) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => 'Unauthenticated.'], 401);
+            }
+
+            return redirect()->route('admin.login');
+        }
+
+        if (! $user->is_active || ! in_array($user->role, ['super', 'admin', 'editor'], true)) {
             if ($request->expectsJson()) {
                 return response()->json(['message' => 'Unauthorized.'], 403);
             }
