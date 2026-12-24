@@ -1,128 +1,200 @@
 <!doctype html>
-<html lang="bn">
+<html lang="bn" class="h-full bg-slate-50">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
     <title>@yield('title', 'Exam Pad অ্যাডমিন')</title>
     <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Hind Siliguri"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#ff6d00',
+                            600: '#ea580c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        :root{--bg:#f4f6fb;--card:#fff;--text:#1c2434;--muted:#6b7589;--line:#e4e8f0;--side:#141b2d;--side2:#1d2740;--brand:#ff6d00;--brand2:#ff9100;--ok:#12a150;--warn:#e0a100;--bad:#e5484d;--info:#3b82f6;--shadow:0 6px 24px rgba(20,27,45,.08);--r:14px}
-        :root[data-theme=dark]{--bg:#0e1320;--card:#161d2f;--text:#e8ecf6;--muted:#93a0ba;--line:#26304a;--side:#0a0f1c;--side2:#141c31;--shadow:0 6px 24px rgba(0,0,0,.35)}
-        *{box-sizing:border-box;margin:0;padding:0}
-        body{font-family:'Segoe UI','Noto Sans Bengali','Kalpurush',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14.5px;line-height:1.5;display:flex;min-height:100vh}
-        a{color:inherit;text-decoration:none}
-        button,input,select,textarea{font:inherit;color:inherit}
-        .sidebar{width:260px;background:linear-gradient(180deg,var(--side),var(--side2));color:#dce3f2;display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:30;transition:transform .25s}
-        .sidebar-toggle{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:16px}
-        .backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:25}
-        .backdrop.show{display:block}
-        .brand{padding:20px;border-bottom:1px solid rgba(255,255,255,.08);font-size:22px;font-weight:800;color:var(--brand)}
-        .brand small{display:block;font-size:12px;color:#93a0ba;font-weight:500}
-        .nav-group{padding:12px 16px 4px;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#7e8aa6;font-weight:700}
-        .nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;margin:2px 10px;border-radius:10px;font-size:13.5px;color:#cfd7ea;transition:.15s}
-        .nav-item:hover,.nav-item.active{background:var(--side2);color:#fff}
-        .nav-item.active{border-left:3px solid var(--brand);color:#fff;font-weight:600}
-        .main{flex:1;display:flex;flex-direction:column;min-width:0}
-        .topbar{height:64px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:20}
-        .content{padding:24px;max-width:1400px;width:100%;margin:0 auto}
-        .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+        :root{
+            --bg:#f8fafc;--card:#ffffff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;
+            --brand:#ff6d00;--brand2:#ff9100;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444;--info:#3b82f6;
+            --r:14px;
+        }
+        body{font-family:'Inter','Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--text)}
+        /* Compatibility classes for all inner admin views */
+        .card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
         .grid{display:grid;gap:16px}
-        .g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+        .g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
         .g2{grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}
-        .stat{display:flex;align-items:center;gap:14px}
-        .stat-ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(255,109,0,.12)}
-        .stat-num{font-size:24px;font-weight:800}
-        .stat-lbl{font-size:12.5px;color:var(--muted)}
-        .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-weight:600;font-size:13.5px;transition:.15s}
-        .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));border-color:transparent;color:#fff}
-        .btn.danger{color:var(--bad);border-color:rgba(229,72,77,.35)}
-        .btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px}
-        .inp{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);outline:none}
-        .inp:focus{border-color:var(--brand)}
-        .field{margin-bottom:12px}.field label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:#334155;cursor:pointer;font-weight:600;font-size:13.5px;transition:all .15s}
+        .btn:hover{background:#f8fafc;border-color:#cbd5e1}
+        .btn.primary{background:linear-gradient(135deg,#ff6d00,#ff8f00);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(255,109,0,.22)}
+        .btn.primary:hover{opacity:.95;transform:translateY(-1px)}
+        .btn.danger{color:#ef4444;border-color:rgba(239,68,68,.3);background:#fff}
+        .btn.danger:hover{background:#fef2f2}
+        .btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+        .inp{width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;outline:none;font-size:14px;transition:.15s}
+        .inp:focus{border-color:#ff6d00;background:#fff;box-shadow:0 0 0 3px rgba(255,109,0,.12)}
+        .field{margin-bottom:12px}
+        .field label{display:block;font-size:12.5px;font-weight:700;color:#475569;margin-bottom:4px}
         table{width:100%;border-collapse:collapse}
-        th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:13.5px}
-        th{font-size:12px;text-transform:uppercase;color:var(--muted);font-weight:700}
-        .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(59,130,246,.12);color:var(--info)}
-        .badge.ok{background:rgba(18,161,80,.12);color:var(--ok)}
-        .badge.warn{background:rgba(224,161,0,.15);color:var(--warn)}
-        .badge.bad{background:rgba(229,72,77,.12);color:var(--bad)}
-        .alert{padding:12px 16px;border-radius:10px;margin-bottom:16px;font-weight:600}
-        .alert.ok{background:rgba(18,161,80,.12);color:var(--ok);border:1px solid rgba(18,161,80,.25)}
-        .alert.bad{background:rgba(229,72,77,.12);color:var(--bad);border:1px solid rgba(229,72,77,.25)}
+        th,td{padding:11px 12px;border-bottom:1px solid #f1f5f9;text-align:left;font-size:13.5px}
+        th{font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:#64748b;font-weight:700;background:#f8fafc}
+        .badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:#eff6ff;color:#2563eb}
+        .badge.ok{background:#ecfdf5;color:#059669}
+        .badge.warn{background:#fffbeb;color:#d97706}
+        .badge.bad{background:#fef2f2;color:#dc2626}
+        .alert{padding:12px 16px;border-radius:12px;margin-bottom:16px;font-weight:600;font-size:13.5px}
+        .alert.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+        .alert.bad{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
         .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
         .sp{flex:1}
-        @media(max-width:900px){
-            .sidebar{position:fixed;left:0;top:0;transform:translateX(-100%)}
-            .sidebar.open{transform:translateX(0)}
-            .sidebar-toggle{display:inline-flex;align-items:center;justify-content:center}
+        .nav-link{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;font-size:13.5px;font-weight:500;color:#475569;transition:all .18s ease}
+        .nav-link .nav-ico{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:transparent;color:#64748b;font-size:15px;font-weight:400;transition:all .18s ease;flex-shrink:0}
+        .nav-link:hover{background:#f8fafc;color:#0f172a}
+        .nav-link:hover .nav-ico{background:#f1f5f9;color:#334155}
+        .nav-link.active{background:#fff7ed;color:#ea580c;font-weight:600;border:1px solid #ffedd5}
+        .nav-link.active .nav-ico{background:#ffedd5;color:#ea580c}
+        @media(max-width:1024px){
+            #adminSidebar{position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%);z-index:40}
+            #adminSidebar.open{transform:translateX(0)}
         }
     </style>
-    <script>
-        (function(){
-            const t = localStorage.getItem('admin_theme');
-            if(t) document.documentElement.dataset.theme = t;
-        })();
-    </script>
 </head>
-<body>
-<div class="backdrop" id="sidebarBackdrop" onclick="document.getElementById('adminSidebar').classList.remove('open');this.classList.remove('show')"></div>
-<aside class="sidebar" id="adminSidebar">
-    <div class="brand" style="display:flex;align-items:center;gap:10px">
-        <img src="{{ asset('images/logo.png') }}" alt="Exam Pad" style="height:34px;width:auto;border-radius:8px;object-fit:contain">
-        <div>Exam Pad <small>Edu Care অ্যাডমিন প্যানেল</small></div>
+<body class="min-h-screen flex bg-slate-50 text-slate-900 antialiased">
+<div id="sidebarBackdrop" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-30 lg:hidden" onclick="toggleSidebar(false)"></div>
+
+<aside id="adminSidebar" class="w-[272px] bg-white border-r border-slate-200/80 shadow-xs flex flex-col shrink-0 sticky top-0 h-screen transition-transform duration-200">
+    <div class="h-16 px-5 border-b border-slate-200 flex items-center justify-center bg-white shrink-0">
+        <a href="{{ route('admin.dashboard') }}" class="block focus:outline-none">
+            <img src="{{ asset('images/logo.png') }}" alt="Exam Pad" class="h-14 w-auto object-contain">
+        </a>
     </div>
-    <a href="{{ route('admin.dashboard') }}" class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">📊 ড্যাশবোর্ড</a>
 
-    <div class="nav-group">অ্যাপের হোম</div>
-    <a href="{{ route('admin.module.index', 'slides') }}" class="nav-item {{ request()->is('admin/m/slides') ? 'active' : '' }}">🖼️ হোম স্লাইডার</a>
-    <a href="{{ route('admin.module.index', 'videos') }}" class="nav-item {{ request()->is('admin/m/videos') ? 'active' : '' }}">🎬 ভিডিও টিউটোরিয়াল</a>
+    <nav class="p-3.5 space-y-1 flex-1 overflow-y-auto">
+        <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-dashboard-3-line"></i></span><span>ড্যাশবোর্ড</span>
+        </a>
 
-    <div class="nav-group">কনটেন্ট</div>
-    <a href="{{ route('admin.module.index', 'circulars') }}" class="nav-item {{ request()->is('admin/m/circulars') ? 'active' : '' }}">📢 চাকরির সার্কুলার</a>
-    <a href="{{ route('admin.questions.index') }}" class="nav-item {{ request()->routeIs('admin.questions.*') ? 'active' : '' }}">❓ সব প্রশ্ন ও এক্সপোর্ট</a>
-    <a href="{{ route('admin.module.index', 'notes') }}" class="nav-item {{ request()->is('admin/m/notes') ? 'active' : '' }}">📖 নোট ও স্টাডি</a>
-    <a href="{{ route('admin.module.index', 'sets') }}" class="nav-item {{ request()->is('admin/m/sets') ? 'active' : '' }}">🏁 মডেল টেস্ট ও লাইভ</a>
-    <a href="{{ route('admin.reports.index') }}" class="nav-item {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">🚩 ভুলের রিপোর্ট</a>
-    <a href="{{ route('admin.feedback.index') }}" class="nav-item {{ request()->routeIs('admin.feedback.*') ? 'active' : '' }}">💬 মতামত</a>
-    <a href="{{ route('admin.module.index', 'courses') }}" class="nav-item {{ request()->is('admin/m/courses') ? 'active' : '' }}">🎓 আপকামিং কোর্স</a>
-    <a href="{{ route('admin.module.index', 'stories') }}" class="nav-item {{ request()->is('admin/m/stories') ? 'active' : '' }}">🏆 সফলদের গল্প</a>
+        <div class="px-2.5 pt-4 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">অ্যাপের হোম</div>
+        <a href="{{ route('admin.module.index', 'slides') }}" class="nav-link {{ request()->is('admin/m/slides') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-slideshow-3-line"></i></span><span>হোম স্লাইডার</span>
+        </a>
+        <a href="{{ route('admin.module.index', 'videos') }}" class="nav-link {{ request()->is('admin/m/videos') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-play-circle-line"></i></span><span>ভিডিও টিউটোরিয়াল</span>
+        </a>
 
-    <div class="nav-group">বই বিক্রি ও কমিউনিটি</div>
-    <a href="{{ route('admin.module.index', 'books') }}" class="nav-item {{ request()->is('admin/m/books') ? 'active' : '' }}">📚 বই (Book Gallery)</a>
-    <a href="{{ route('admin.orders.index') }}" class="nav-item {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">🧾 অর্ডার</a>
-    <a href="{{ route('admin.module.index', 'notices') }}" class="nav-item {{ request()->is('admin/m/notices') ? 'active' : '' }}">🔔 নোটিফিকেশন</a>
-    <a href="{{ route('admin.push.index') }}" class="nav-item {{ request()->routeIs('admin.push.*') ? 'active' : '' }}">📲 পুশ নোটিফিকেশন</a>
-    <a href="{{ route('admin.module.index', 'mentors') }}" class="nav-item {{ request()->is('admin/m/mentors') ? 'active' : '' }}">🧑‍💼 পরামর্শক প্যানেল</a>
+        <div class="px-2.5 pt-4 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">কনটেন্ট</div>
+        <a href="{{ route('admin.module.index', 'circulars') }}" class="nav-link {{ request()->is('admin/m/circulars') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-briefcase-4-line"></i></span><span>চাকরির সার্কুলার</span>
+        </a>
+        <a href="{{ route('admin.questions.index') }}" class="nav-link {{ request()->routeIs('admin.questions.*') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-questionnaire-line"></i></span><span>সব প্রশ্ন ও এক্সপোর্ট</span>
+        </a>
+        <a href="{{ route('admin.module.index', 'notes') }}" class="nav-link {{ request()->is('admin/m/notes') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-book-open-line"></i></span><span>নোট ও স্টাডি</span>
+        </a>
+        <a href="{{ route('admin.module.index', 'sets') }}" class="nav-link {{ request()->is('admin/m/sets') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-timer-flash-line"></i></span><span>মডেল টেস্ট ও লাইভ</span>
+        </a>
+        <a href="{{ route('admin.reports.index') }}" class="nav-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-error-warning-line"></i></span><span>ভুলের রিপোর্ট</span>
+        </a>
+        <a href="{{ route('admin.feedback.index') }}" class="nav-link {{ request()->routeIs('admin.feedback.*') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-chat-smile-2-line"></i></span><span>মতামত</span>
+        </a>
+        <a href="{{ route('admin.module.index', 'courses') }}" class="nav-link {{ request()->is('admin/m/courses') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-graduation-cap-line"></i></span><span>আপকামিং কোর্স</span>
+        </a>
+        <a href="{{ route('admin.module.index', 'stories') }}" class="nav-link {{ request()->is('admin/m/stories') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-award-line"></i></span><span>সফলদের গল্প</span>
+        </a>
 
-    <div class="nav-group">ব্যবস্থাপনা</div>
-    <a href="{{ route('admin.layout.index') }}" class="nav-item {{ request()->routeIs('admin.layout.*') ? 'active' : '' }}">🧩 মেনু ও ফিচার</a>
-    <a href="{{ route('admin.catalog.index') }}" class="nav-item {{ request()->routeIs('admin.catalog.*') ? 'active' : '' }}">📚 বিষয় ও অধ্যায়</a>
-    <a href="{{ route('admin.module.index', 'exams') }}" class="nav-item {{ request()->is('admin/m/exams') ? 'active' : '' }}">🪑 সিট প্লান ও রেসাল্ট</a>
-    <a href="{{ route('admin.module.index', 'plans') }}" class="nav-item {{ request()->is('admin/m/plans') ? 'active' : '' }}">💳 প্যাকেজ ও পেমেন্ট</a>
-    <a href="{{ route('admin.users.index') }}" class="nav-item {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">👥 ব্যবহারকারী</a>
-    <a href="{{ route('admin.settings.index') }}" class="nav-item {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">⚙️ সেটিং ও ব্যাকআপ</a>
+        <div class="px-2.5 pt-4 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">বই বিক্রি ও কমিউনিটি</div>
+        <a href="{{ route('admin.module.index', 'books') }}" class="nav-link {{ request()->is('admin/m/books') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-book-2-line"></i></span><span>বই (Book Gallery)</span>
+        </a>
+        <a href="{{ route('admin.orders.index') }}" class="nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-shopping-bag-3-line"></i></span><span>অর্ডার</span>
+        </a>
+        <a href="{{ route('admin.module.index', 'notices') }}" class="nav-link {{ request()->is('admin/m/notices') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-notification-3-line"></i></span><span>নোটিফিকেশন</span>
+        </a>
+        <a href="{{ route('admin.push.index') }}" class="nav-link {{ request()->routeIs('admin.push.*') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-send-plane-2-line"></i></span><span>পুশ নোটিফিকেশন</span>
+        </a>
+        <a href="{{ route('admin.module.index', 'mentors') }}" class="nav-link {{ request()->is('admin/m/mentors') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-user-star-line"></i></span><span>পরামর্শক প্যানেল</span>
+        </a>
+
+        <div class="px-2.5 pt-4 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">ব্যবস্থাপনা</div>
+        <a href="{{ route('admin.layout.index') }}" class="nav-link {{ request()->routeIs('admin.layout.*') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-apps-2-line"></i></span><span>মেনু ও ফিচার</span>
+        </a>
+        <a href="{{ route('admin.catalog.index') }}" class="nav-link {{ request()->routeIs('admin.catalog.*') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-stack-line"></i></span><span>বিষয় ও অধ্যায়</span>
+        </a>
+        <a href="{{ route('admin.module.index', 'exams') }}" class="nav-link {{ request()->is('admin/m/exams') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-file-list-3-line"></i></span><span>সিট প্লান ও রেসাল্ট</span>
+        </a>
+        <a href="{{ route('admin.module.index', 'plans') }}" class="nav-link {{ request()->is('admin/m/plans') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-bank-card-line"></i></span><span>প্যাকেজ ও পেমেন্ট</span>
+        </a>
+        <a href="{{ route('admin.users.index') }}" class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-group-line"></i></span><span>ব্যবহারকারী</span>
+        </a>
+        <a href="{{ route('admin.settings.index') }}" class="nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
+            <span class="nav-ico"><i class="ri-settings-4-line"></i></span><span>সেটিং ও ব্যাকআপ</span>
+        </a>
+    </nav>
 </aside>
 
-<div class="main">
-    <header class="topbar">
-        <div style="display:flex;align-items:center;gap:10px">
-            <button type="button" class="sidebar-toggle" onclick="document.getElementById('adminSidebar').classList.toggle('open');document.getElementById('sidebarBackdrop').classList.toggle('show')">☰</button>
-            <strong>@yield('title', 'ড্যাশবোর্ড')</strong>
+<div class="flex-1 flex flex-col min-w-0">
+    <header class="h-16 bg-white/90 backdrop-blur border-b border-slate-200 px-6 flex items-center justify-between sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+            <button type="button" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100" onclick="toggleSidebar(true)">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <h1 class="text-lg font-bold text-slate-800">@yield('title', 'ড্যাশবোর্ড')</h1>
         </div>
-        <div style="display:flex;align-items:center;gap:10px">
-            <a href="{{ route('landing') }}" target="_blank" class="btn sm">🌐 ল্যান্ডিং পেজ</a>
-            <button type="button" class="btn sm" onclick="const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';localStorage.setItem('admin_theme',d.dataset.theme)">🌓 থিম</button>
-            <span class="badge">{{ auth()->user()->name ?? session('admin_user.name', 'Admin') }} ({{ auth()->user()->role ?? session('admin_user.role', 'super') }})</span>
+
+        <div class="flex items-center gap-3">
+            <a href="{{ route('landing') }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span>ল্যান্ডিং পেজ</span>
+            </a>
+            <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-500"></i>
+                <span>{{ auth()->user()->name ?? session('admin_user.name', 'Admin') }} ({{ auth()->user()->role ?? session('admin_user.role', 'super') }})</span>
+            </div>
             <form method="POST" action="{{ route('admin.logout') }}">
                 @csrf
-                <button type="submit" class="btn sm danger">লগআউট</button>
+                <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100 transition cursor-pointer">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    <span>লগআউট</span>
+                </button>
             </form>
         </div>
     </header>
 
-    <main class="content">
+    <main class="p-6 w-full flex-1">
         @if(session('success'))
             <div class="alert ok">{{ session('success') }}</div>
         @endif
@@ -131,7 +203,7 @@
         @endif
         @if($errors->any())
             <div class="alert bad">
-                <ul style="margin-left:18px">
+                <ul class="list-disc ml-5">
                     @foreach($errors->all() as $err)
                         <li>{{ $err }}</li>
                     @endforeach
@@ -142,5 +214,22 @@
         @yield('content')
     </main>
 </div>
+
+<script>
+    function toggleSidebar(open) {
+        const s = document.getElementById('adminSidebar');
+        const b = document.getElementById('sidebarBackdrop');
+        if (open) {
+            s.classList.add('open');
+            b.classList.remove('hidden');
+        } else {
+            s.classList.remove('open');
+            b.classList.add('hidden');
+        }
+    }
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
 </body>
 </html>
