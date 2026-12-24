@@ -215,7 +215,7 @@
         .exam-card {
             background: #fff;
             color: var(--ink);
-            border-radius: 18px;
+            border-radius: 6px;
             overflow: hidden;
             box-shadow: 0 24px 54px rgba(0, 0, 0, 0.38);
             border: 2px solid rgba(255, 255, 255, 0.25);
@@ -264,14 +264,14 @@
         .stats-wrap { margin-top: -48px; position: relative; z-index: 10; }
         .stats-box {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 18px;
         }
         .stat-item {
             background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(226, 232, 240, 0.95);
-            border-radius: 20px;
+            border-radius: 6px;
             padding: 20px 22px;
             box-shadow: 0 16px 36px rgba(10, 23, 56, 0.08);
             display: flex;
@@ -287,7 +287,7 @@
         .stat-ico {
             width: 54px;
             height: 54px;
-            border-radius: 16px;
+            border-radius: 6px;
             display: grid;
             place-items: center;
             font-size: 22px;
@@ -338,13 +338,13 @@
         /* Bento Categories */
         .bento-cats {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 18px;
         }
         .bento-cat {
             background: #fff;
             border: 1px solid var(--line);
-            border-radius: 20px;
+            border-radius: 6px;
             padding: 24px 20px;
             position: relative;
             overflow: hidden;
@@ -366,7 +366,7 @@
         .cat-badge {
             width: 54px;
             height: 54px;
-            border-radius: 16px;
+            border-radius: 6px;
             display: grid;
             place-items: center;
             font-size: 22px;
@@ -377,14 +377,14 @@
         }
 
         /* Modern Course & Book Cards */
-        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
         .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 26px; }
         .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
 
         .showcase-card {
             background: #fff;
             border: 1px solid var(--line);
-            border-radius: 20px;
+            border-radius: 6px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -446,7 +446,7 @@
         .timeline-box {
             background: #fff;
             border: 1px solid var(--line);
-            border-radius: 22px;
+            border-radius: 6px;
             padding: 24px;
             box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
         }
@@ -483,7 +483,7 @@
         .story-spotlight {
             background: linear-gradient(135deg, #0a1738, #112454);
             color: #fff;
-            border-radius: 22px;
+            border-radius: 6px;
             padding: 28px;
             display: flex;
             flex-direction: column;
@@ -495,7 +495,7 @@
         .plan-card {
             background: #fff;
             border: 1px solid var(--line);
-            border-radius: 22px;
+            border-radius: 6px;
             padding: 30px 24px;
             text-align: center;
             position: relative;
@@ -681,8 +681,8 @@
 
 <section id="about" style="padding:56px 0 24px">
     <div class="container">
-        <div style="background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:36px;align-items:center;box-shadow:0 12px 32px rgba(10,23,56,0.05)">
-            <div style="position:relative;border-radius:18px;overflow:hidden;height:280px">
+        <div style="background:#fff;border:1px solid var(--line);border-radius: 6px;padding:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:36px;align-items:center;box-shadow:0 12px 32px rgba(10,23,56,0.05)">
+            <div style="position:relative;border-radius: 6px;overflow:hidden;height:280px">
                 <img src="{{ asset('images/hero-banner.jpg') }}" alt="Exam Pad About Us" style="width:100%;height:100%;object-fit:cover">
                 <div style="position:absolute;bottom:14px;left:14px;background:rgba(10,23,56,0.88);backdrop-filter:blur(8px);color:#fff;padding:8px 14px;border-radius:12px;font-size:13px;font-weight:700">
                     ১০০% নির্ভরযোগ্য ডিজিটাল প্রস্তুতি
@@ -733,8 +733,8 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px">
             @foreach($categories->take(5) as $idx => $cat)
                 @php $cs = $catStyles[$idx % count($catStyles)]; @endphp
-                <a href="#courses" class="bento-cat" style="text-align:center;align-items:center;padding:30px 20px;border-radius:24px">
-                    <div style="width:64px;height:64px;border-radius:18px;background:{{ $cs[0] }};color:#fff;display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 12px 26px {{ $cs[1] }}">
+                <a href="#courses" class="bento-cat" style="text-align:center;align-items:center;padding:30px 20px;border-radius: 6px">
+                    <div style="width:64px;height:64px;border-radius: 6px;background:{{ $cs[0] }};color:#fff;display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 12px 26px {{ $cs[1] }}">
                         {!! $cs[2] !!}
                     </div>
                     <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;color:var(--ink)">{{ $cat->name_en ?? $cat->name_bn }}</h3>
@@ -806,25 +806,25 @@
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-                <div style="background:#eff6ff;border:1px solid #dbeafe;border-radius:18px;padding:18px">
+                <div style="background:#eff6ff;border:1px solid #dbeafe;border-radius: 6px;padding:18px">
                     <div style="width:38px;height:38px;border-radius:10px;background:#2563eb;color:#fff;display:grid;place-items:center;margin-bottom:10px">
                         <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
                     </div>
                     <div style="font-weight:700;font-size:15px">প্রিলি, লিখিত ও ব্যবহারিক</div>
                 </div>
-                <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:18px;padding:18px">
+                <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius: 6px;padding:18px">
                     <div style="width:38px;height:38px;border-radius:10px;background:#f59e0b;color:#fff;display:grid;place-items:center;margin-bottom:10px">
                         <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08"/></svg>
                     </div>
                     <div style="font-weight:700;font-size:15px">সিলেবাস ও মানবণ্টন</div>
                 </div>
-                <div style="background:#ecfdf5;border:1px solid #d1fae5;border-radius:18px;padding:18px">
+                <div style="background:#ecfdf5;border:1px solid #d1fae5;border-radius: 6px;padding:18px">
                     <div style="width:38px;height:38px;border-radius:10px;background:#10b981;color:#fff;display:grid;place-items:center;margin-bottom:10px">
                         <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0"/></svg>
                     </div>
                     <div style="font-weight:700;font-size:15px">আবেদন যোগ্যতা</div>
                 </div>
-                <div style="background:#f5f3ff;border:1px solid #ede9fe;border-radius:18px;padding:18px">
+                <div style="background:#f5f3ff;border:1px solid #ede9fe;border-radius: 6px;padding:18px">
                     <div style="width:38px;height:38px;border-radius:10px;background:#7c3aed;color:#fff;display:grid;place-items:center;margin-bottom:10px">
                         <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292"/></svg>
                     </div>
@@ -881,7 +881,7 @@
             <a href="#circulars" class="see-all">সব দেখুন →</a>
         </div>
 
-        <div style="background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(10,23,56,0.07)">
+        <div style="background:#fff;border:1px solid var(--line);border-radius: 6px;overflow:hidden;box-shadow:0 16px 40px rgba(10,23,56,0.07)">
             <div style="background:linear-gradient(90deg,#0a1738,#112454);color:#fff;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--brand)">
                 <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px">
                     <span style="width:10px;height:10px;border-radius:50%;background:#10b981;box-shadow:0 0 10px #10b981"></span>
@@ -1016,7 +1016,7 @@
                     $acc = $accents[$idx % count($accents)];
                     $isPopular = $idx === 1;
                 @endphp
-                <div style="background:#fff;border:{{ $isPopular ? '2px solid #ff6d00' : '1px solid #e2e8f0' }};border-radius:22px;padding:24px 20px;position:relative;display:flex;flex-direction:column;justify-content:space-between;box-shadow:{{ $isPopular ? '0 20px 44px rgba(255,109,0,0.14)' : '0 8px 24px rgba(15,23,42,0.04)' }};transition:.25s">
+                <div style="background:#fff;border:{{ $isPopular ? '2px solid #ff6d00' : '1px solid #e2e8f0' }};border-radius: 6px;padding:24px 20px;position:relative;display:flex;flex-direction:column;justify-content:space-between;box-shadow:{{ $isPopular ? '0 20px 44px rgba(255,109,0,0.14)' : '0 8px 24px rgba(15,23,42,0.04)' }};transition:.25s">
                     @if($isPopular)
                         <span style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#ff6d00,#ff4d00);color:#fff;padding:3px 14px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:4px">
                             <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
@@ -1072,19 +1072,19 @@
             <p>আপনার মনে থাকা সাধারণ প্রশ্নগুলোর উত্তর এখানে পাবেন</p>
         </div>
         <div style="display:grid;gap:14px">
-            <details open style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;box-shadow:0 4px 14px rgba(15,23,42,0.03)">
+            <details open style="background:#fff;border:1px solid var(--line);border-radius: 6px;padding:18px 22px;box-shadow:0 4px 14px rgba(15,23,42,0.03)">
                 <summary style="font-weight:700;font-size:16px;cursor:pointer;color:var(--ink)">Exam Pad-এ ফ্রি মডেল টেস্ট কীভাবে দেব?</summary>
                 <p style="margin-top:10px;font-size:14.5px;color:var(--muted);line-height:1.6">আপনি কোনো ফি ছাড়াই আমাদের ফ্রি প্রিমিয়াম প্যাকেজ (৭ দিন) অথবা হোমপেজের ফ্রি কুইজ ও মডেল টেস্ট কার্ড থেকে সরাসরি পরীক্ষায় অংশ নিতে পারবেন।</p>
             </details>
-            <details style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;box-shadow:0 4px 14px rgba(15,23,42,0.03)">
+            <details style="background:#fff;border:1px solid var(--line);border-radius: 6px;padding:18px 22px;box-shadow:0 4px 14px rgba(15,23,42,0.03)">
                 <summary style="font-weight:700;font-size:16px;cursor:pointer;color:var(--ink)">প্যাকেজ কিনলে কী কী সুবিধা পাব?</summary>
                 <p style="margin-top:10px;font-size:14.5px;color:var(--muted);line-height:1.6">প্রিমিয়াম প্যাকেজে আপনি সকল লাইভ ও আর্কাইভ মডেল টেস্ট, অধ্যায়ভিত্তিক প্র্যাকটিস, ব্যাখ্যাসহ সমাধান এবং PDF নোট ডাউনলোডের সুবিধা পাবেন।</p>
             </details>
-            <details style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;box-shadow:0 4px 14px rgba(15,23,42,0.03)">
+            <details style="background:#fff;border:1px solid var(--line);border-radius: 6px;padding:18px 22px;box-shadow:0 4px 14px rgba(15,23,42,0.03)">
                 <summary style="font-weight:700;font-size:16px;cursor:pointer;color:var(--ink)">বই অর্ডার করলে কত দিনে ডেলিভারি পাব?</summary>
                 <p style="margin-top:10px;font-size:14.5px;color:var(--muted);line-height:1.6">ঢাকার ভেতরে ২-৩ কার্যদিবস এবং ঢাকার বাইরে ৩-৫ কার্যদিবসের মধ্যে হোম ডেলিভারি সম্পন্ন হয়।</p>
             </details>
-            <details style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;box-shadow:0 4px 14px rgba(15,23,42,0.03)">
+            <details style="background:#fff;border:1px solid var(--line);border-radius: 6px;padding:18px 22px;box-shadow:0 4px 14px rgba(15,23,42,0.03)">
                 <summary style="font-weight:700;font-size:16px;cursor:pointer;color:var(--ink)">প্রশ্নে কোনো ভুল থাকলে কীভাবে রিপোর্ট করব?</summary>
                 <p style="margin-top:10px;font-size:14.5px;color:var(--muted);line-height:1.6">প্রতিটি প্রশ্নের নিচে থাকা রিপোর্ট অপশন থেকে সরাসরি আমাদের কাছে জানাতে পারবেন; আমাদের রিসার্চ টিম দ্রুত তা যাচাই করে সংশোধন করে দেয়।</p>
             </details>
@@ -1144,7 +1144,7 @@
             </div>
         </div>
 
-        <div style="background:linear-gradient(90deg,rgba(255,109,0,0.06),#f8fafc);border:1px solid var(--line);border-radius:18px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:20px">
+        <div style="background:linear-gradient(90deg,rgba(255,109,0,0.06),#f8fafc);border:1px solid var(--line);border-radius: 6px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:20px">
             <div>
                 <h4 style="color:var(--ink);font-size:17px;margin-bottom:4px">নিউজলেটার সাবস্ক্রাইব করুন</h4>
                 <p style="font-size:13.5px;color:#64748b">সর্বশেষ চাকরির খবর, প্রস্তুতির গাইড এবং বিশেষ অফার সরাসরি আপনার ইনবক্সে।</p>
