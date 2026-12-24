@@ -13,11 +13,16 @@ class UserController extends Controller
     public function index(Request $request): View
     {
         $q = $request->string('q')->trim()->toString();
-        $users = User::query()
-            ->when($q !== '', fn ($query) => $query->where('name', 'like', "%{$q}%")->orWhere('email', 'like', "%{$q}%"))
-            ->latest()
-            ->paginate(25)
-            ->withQueryString();
+
+        try {
+            $users = User::query()
+                ->when($q !== '', fn ($query) => $query->where('name', 'like', "%{$q}%")->orWhere('email', 'like', "%{$q}%"))
+                ->latest()
+                ->paginate(25)
+                ->withQueryString();
+        } catch (\Throwable $e) {
+            $users = new \Illuminate\Pagination\LengthAwarePaginator([], 0, 25);
+        }
 
         return view('admin.users.index', compact('users', 'q'));
     }

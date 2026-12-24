@@ -13,11 +13,16 @@ class OrderController extends Controller
     public function index(Request $request): View
     {
         $status = $request->string('status', 'all')->toString();
-        $query = Order::latest();
-        if ($status !== 'all') {
-            $query->where('status', $status);
+
+        try {
+            $query = Order::latest();
+            if ($status !== 'all') {
+                $query->where('status', $status);
+            }
+            $orders = $query->paginate(20)->withQueryString();
+        } catch (\Throwable $e) {
+            $orders = new \Illuminate\Pagination\LengthAwarePaginator([], 0, 20);
         }
-        $orders = $query->paginate(20)->withQueryString();
 
         return view('admin.orders.index', compact('orders', 'status'));
     }

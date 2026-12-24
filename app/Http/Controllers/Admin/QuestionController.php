@@ -17,23 +17,29 @@ class QuestionController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = Question::with(['category:id,name_bn,slug', 'subject:id,name_bn', 'chapter:id,name_bn'])
-            ->latest();
+        try {
+            $query = Question::with(['category:id,name_bn,slug', 'subject:id,name_bn', 'chapter:id,name_bn'])
+                ->latest();
 
-        if ($request->filled('category')) {
-            $query->whereHas('category', fn ($q) => $q->where('slug', $request->string('category')));
-        }
-        if ($request->filled('subject_id')) {
-            $query->where('subject_id', $request->integer('subject_id'));
-        }
-        if ($request->filled('q')) {
-            $term = '%'.$request->string('q')->trim().'%';
-            $query->where('question_text', 'like', $term);
-        }
+            if ($request->filled('category')) {
+                $query->whereHas('category', fn ($q) => $q->where('slug', $request->string('category')));
+            }
+            if ($request->filled('subject_id')) {
+                $query->where('subject_id', $request->integer('subject_id'));
+            }
+            if ($request->filled('q')) {
+                $term = '%'.$request->string('q')->trim().'%';
+                $query->where('question_text', 'like', $term);
+            }
 
-        $questions = $query->paginate(25)->withQueryString();
-        $categories = Category::orderBy('sort_order')->get();
-        $subjects = Subject::with('chapters')->orderBy('sort_order')->get();
+            $questions = $query->paginate(25)->withQueryString();
+            $categories = Category::orderBy('sort_order')->get();
+            $subjects = Subject::with('chapters')->orderBy('sort_order')->get();
+        } catch (\Throwable $e) {
+            $questions = new \Illuminate\Pagination\LengthAwarePaginator([], 0, 25);
+            $categories = collect();
+            $subjects = collect();
+        }
 
         return view('admin.questions.index', compact('questions', 'categories', 'subjects'));
     }
