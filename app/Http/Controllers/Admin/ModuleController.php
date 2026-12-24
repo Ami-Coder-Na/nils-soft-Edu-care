@@ -262,7 +262,12 @@ class ModuleController extends Controller
     public function index(string $module): View
     {
         $cfg = $this->config($module);
-        $items = $cfg['model']::latest()->paginate(20);
+
+        try {
+            $items = $cfg['model']::latest()->paginate(20);
+        } catch (\Throwable $e) {
+            $items = new \Illuminate\Pagination\LengthAwarePaginator([], 0, 20);
+        }
 
         return view('admin.modules.index', [
             'module' => $module,
