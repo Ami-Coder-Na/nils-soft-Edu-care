@@ -11,11 +11,27 @@ use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\StudentAuthController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::get('/pad-87', fn () => response()->file(base_path('pad-87 (2).html')))->name('pad87');
 Route::get('/guideline/bcs-preparation', [LandingController::class, 'bcsGuide'])->name('guideline.bcs');
+
+// Standalone Tools
+Route::view('/tools/cv-builder', 'tools.cv-builder')->name('tools.cv');
+Route::view('/tools/image-resizer', 'tools.image-resizer')->name('tools.resizer');
+Route::view('/tools/age-calculator', 'tools.age-calculator')->name('tools.age');
+
+// Student Auth & Dashboard
+Route::get('/login', [StudentAuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [StudentAuthController::class, 'login'])->name('login.submit');
+Route::get('/register', [StudentAuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [StudentAuthController::class, 'register'])->name('register.submit');
+Route::post('/logout', [StudentAuthController::class, 'logout'])->name('logout');
+Route::get('/student/dashboard', [StudentAuthController::class, 'dashboard'])
+    ->middleware('auth')
+    ->name('student.dashboard');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

@@ -94,7 +94,7 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 32px;
             font-size: 14.5px;
             font-weight: 600;
             color: #334155;
@@ -118,6 +118,7 @@
             z-index: 60;
         }
         .nav-drop:hover .nav-drop-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .nav-drop-grid { display: grid !important; grid-template-columns: repeat(3, 1fr); min-width: 480px; gap: 2px; }
         .nav-drop-menu a {
             display: block;
             padding: 8px 12px;
@@ -553,24 +554,18 @@
         .reveal { opacity: 0; transform: translateY(26px); transition: opacity .65s ease, transform .65s ease; }
         .reveal.visible { opacity: 1; transform: translateY(0); }
         @media (max-width: 960px) {
-            .hero-grid, .bento-cats, .grid-4, .grid-5, .grid-3, .grid-2, .stats-box, .footer-grid { grid-template-columns: 1fr; }
+            .hero-grid, .bento-cats, .grid-4, .grid-5, .grid-3, .grid-2, .stats-box, .footer-grid, .about-grid, .footer-cols { grid-template-columns: 1fr !important; }
             .nav-links { display: none; }
-            .stat-item { border-right: none;  padding-bottom: 10px; }
+            .mobile-menu-btn { display: inline-flex !important; }
+            .stat-item { border-right: none; padding-bottom: 10px; }
+            .hero { min-height: auto; padding: 36px 0 56px; }
+            .hero h1 { font-size: 32px !important; }
+            .container { padding: 0 16px; }
+            .newsletter-box { min-width: 0 !important; width: 100%; }
         }
     </style>
 </head>
 <body>
-
-@if(($announcement['enabled'] ?? false) && !empty($announcement['text']))
-    <div class="top-strip">
-        <div class="marquee-track">
-            <span style="display:inline-flex;align-items:center;gap:8px">
-                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 010 3.46"/></svg>
-                {{ $announcement['text'] }} — বিসিএস, ব্যাংক, প্রাইমারি ও NTRCA পরীক্ষার পূর্ণাঙ্গ প্রস্তুতি, লাইভ মডেল টেস্ট, অধ্যায়ভিত্তিক প্র্যাকটিস এবং বিশেষ ডিসকাউন্টে নতুন ব্যাচে ভর্তি চলছে!
-            </span>
-        </div>
-    </div>
-@endif
 
 <nav class="nav">
     <div class="container nav-inner">
@@ -581,7 +576,7 @@
             <a href="{{ route('landing') }}">হোম</a>
             <div class="nav-drop">
                 <a href="#categories">ক্যাটাগরি ▾</a>
-                <div class="nav-drop-menu">
+                <div class="nav-drop-menu nav-drop-grid">
                     @foreach($categories as $cat)
                         <a href="#categories">{{ $cat->name_bn }}</a>
                     @endforeach
@@ -606,15 +601,47 @@
                     @endforeach
                 </div>
             </div>
+            <div class="nav-drop">
+                <a href="{{ route('tools.cv') }}">টুলস ▾</a>
+                <div class="nav-drop-menu">
+                    <a href="{{ route('tools.cv') }}">সিভি বানান</a>
+                    <a href="{{ route('tools.resizer') }}">ছবি-সই রিসাইজার</a>
+                    <a href="{{ route('tools.age') }}">বয়স গণনা</a>
+                </div>
+            </div>
         </div>
-        <div class="nav-actions">
-            <a href="{{ route('admin.login') }}" class="btn btn-navy">
+        <div class="nav-actions" style="display:flex;align-items:center;gap:8px">
+            <a href="{{ auth()->check() ? route('student.dashboard') : route('login') }}" class="btn btn-navy">
                 <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
-                লগইন
+                {{ auth()->check() ? 'ড্যাশবোর্ড' : 'লগইন' }}
             </a>
+            <button type="button" class="mobile-menu-btn" onclick="const m=document.getElementById('mobileNav');m.style.display=m.style.display==='grid'?'none':'grid'" style="display:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:20px">☰</button>
         </div>
     </div>
+    <div id="mobileNav" style="display:none;background:#fff;border-top:1px solid var(--line);padding:14px 20px;gap:10px;font-size:15px;font-weight:600">
+        <a href="{{ route('landing') }}" onclick="document.getElementById('mobileNav').style.display='none'">হোম</a>
+        <a href="#categories" onclick="document.getElementById('mobileNav').style.display='none'">ক্যাটাগরি</a>
+        <a href="#courses" onclick="document.getElementById('mobileNav').style.display='none'">কোর্স</a>
+        <a href="#books" onclick="document.getElementById('mobileNav').style.display='none'">বই গ্যালারি</a>
+        <a href="#circulars" onclick="document.getElementById('mobileNav').style.display='none'">সার্কুলার</a>
+        <a href="#stories" onclick="document.getElementById('mobileNav').style.display='none'">সফলদের গল্প</a>
+        <a href="#plans" onclick="document.getElementById('mobileNav').style.display='none'">প্যাকেজ</a>
+        <a href="{{ route('tools.cv') }}">সিভি বানান</a>
+        <a href="{{ route('tools.resizer') }}">ছবি-সই রিসাইজার</a>
+        <a href="{{ route('tools.age') }}">বয়স গণনা</a>
+    </div>
 </nav>
+
+@if(($announcement['enabled'] ?? false) && !empty($announcement['text']))
+    <div class="top-strip">
+        <div class="marquee-track">
+            <span style="display:inline-flex;align-items:center;gap:8px">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 010 3.46"/></svg>
+                {{ $announcement['text'] }} — বিসিএস, ব্যাংক, প্রাইমারি ও NTRCA পরীক্ষার পূর্ণাঙ্গ প্রস্তুতি, লাইভ মডেল টেস্ট, অধ্যায়ভিত্তিক প্র্যাকটিস এবং বিশেষ ডিসকাউন্টে নতুন ব্যাচে ভর্তি চলছে!
+            </span>
+        </div>
+    </div>
+@endif
 
 <header class="hero" id="heroSlider" style="transition:background-image .8s ease-in-out">
     <div class="container hero-grid">
@@ -723,13 +750,13 @@
                 'newspaper' => 'ri-article-line',
             ];
         @endphp
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
             @foreach($categories as $idx => $cat)
                 @php
                     $cs = $catStyles[$idx % count($catStyles)];
                     $ri = $catIconMap[$cat->slug ?? ''] ?? 'ri-award-line';
                 @endphp
-                <a href="#courses" class="bento-cat" style="text-align:center;align-items:center;padding:14px 8px;border-radius:10px">
+                <a href="#courses" class="bento-cat" style="width:126px;text-align:center;align-items:center;padding:14px 8px;border-radius:10px">
                     <div style="width:42px;height:42px;border-radius:10px;background:{{ $cs[0] }};color:#fff;display:grid;place-items:center;margin:0 auto 8px;box-shadow:0 6px 14px {{ $cs[1] }};font-size:20px">
                         <i class="{{ $ri }}"></i>
                     </div>
@@ -742,7 +769,7 @@
 
 <section id="about" style="padding:56px 0 24px">
     <div class="container">
-        <div style="background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%);border:1px solid var(--line);border-radius:14px;padding:36px;display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center;box-shadow:0 12px 32px rgba(10,23,56,0.05)">
+        <div class="about-grid" style="background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%);border:1px solid var(--line);border-radius:14px;padding:36px;display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center;box-shadow:0 12px 32px rgba(10,23,56,0.05)">
             <div>
                 <span class="sec-pill" style="margin-bottom:12px">আমাদের সম্পর্কে</span>
                 <h2 style="font-size:30px;font-weight:800;margin-bottom:14px;line-height:1.25;color:var(--ink)">কেন Exam Pad (Edu Care) সেরা?</h2>
@@ -1143,7 +1170,7 @@
 
 <footer style="background:#ffffff;color:#475569;padding:44px 0 12px;margin-top:0;margin-bottom:0;">
     <div class="container">
-        <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:32px;margin-bottom:44px">
+        <div class="footer-cols" style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:32px;margin-bottom:44px">
             <div>
                 <div class="brand" style="margin-bottom:14px">
                     <img src="{{ asset('images/logo.png') }}" alt="Exam Pad" style="height:50px">
@@ -1198,7 +1225,7 @@
                 <h4 style="color:var(--ink);font-size:17px;margin-bottom:4px">নিউজলেটার সাবস্ক্রাইব করুন</h4>
                 <p style="font-size:13.5px;color:#64748b">সর্বশেষ চাকরির খবর, প্রস্তুতির গাইড এবং বিশেষ অফার সরাসরি আপনার ইনবক্সে।</p>
             </div>
-            <div style="display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 18px;min-width:300px">
+            <div class="newsletter-box" style="display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 18px;min-width:300px">
                 <input type="email" placeholder="আপনার ইমেইল" style="background:transparent;border:none;outline:none;color:var(--ink);flex:1;font-size:13.5px">
                 <button class="btn btn-orange" style="border-radius:999px;padding:8px 18px">সাবস্ক্রাইব →</button>
             </div>
