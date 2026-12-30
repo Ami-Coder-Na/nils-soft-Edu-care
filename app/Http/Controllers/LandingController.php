@@ -86,7 +86,7 @@ class LandingController extends Controller
 
             $categories = Category::where('is_active', true)->orderBy('sort_order')->get();
             $courses = Course::where('is_active', true)->latest()->limit(4)->get();
-            $books = Book::where('is_active', true)->latest()->limit(4)->get();
+            $books = Book::where('is_active', true)->latest()->limit(5)->get();
             $circulars = Circular::where('is_active', true)->latest()->limit(4)->get();
             $stories = Story::where('is_active', true)->latest()->limit(3)->get();
             $plans = Plan::where('is_active', true)->orderBy('price')->get();

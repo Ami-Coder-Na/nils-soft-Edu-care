@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AppSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -40,11 +42,21 @@ class AuthController extends Controller
             ]);
         }
 
-        if ($loginInput === 'admin' && $password === '123456') {
+        $adminProfile = AppSetting::getValue('admin_profile', []);
+        $customHash = $adminProfile['password_hash'] ?? null;
+        $isDefaultAdminMatch = $loginInput === 'admin' && (
+            $customHash ? Hash::check($password, $customHash) : $password === '123456'
+        );
+
+        if ($isDefaultAdminMatch) {
             RateLimiter::clear($throttleKey);
             $request->session()->regenerate();
             $request->session()->put('admin_logged_in', true);
-            $request->session()->put('admin_user', ['name' => 'Admin', 'role' => 'super']);
+            $request->session()->put('admin_user', [
+                'name' => $adminProfile['name'] ?? 'Admin',
+                'role' => 'super',
+                'avatar' => $adminProfile['avatar'] ?? null,
+            ]);
 
             return redirect()->intended(route('admin.dashboard'));
         }

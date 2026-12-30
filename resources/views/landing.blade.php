@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
     <style>
         :root {
             --bg: #f3f6fb;
@@ -89,7 +90,7 @@
             font-weight: 700;
             font-size: 20px;
         }
-        .brand img { height: 68px; width: auto; border-radius: 8px; object-fit: contain; }
+        .brand img { height: 48px; width: auto; border-radius: 8px; object-fit: contain; }
         .nav-links {
             display: flex;
             align-items: center;
@@ -161,7 +162,7 @@
         .hero {
             background:
                 linear-gradient(90deg, rgba(7, 18, 46, 0.88) 0%, rgba(7, 18, 46, 0.55) 55%, rgba(7, 18, 46, 0.25) 100%),
-                url('{{ asset('images/hero-banner.jpg') }}') center/cover no-repeat;
+                url('{{ asset('images/hero-banner-2.jpg') }}') center/cover no-repeat;
             color: #fff;
             min-height: 650px;
             display: flex;
@@ -264,7 +265,7 @@
         .stats-wrap { margin-top: -48px; position: relative; z-index: 10; }
         .stats-box {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 18px;
         }
         .stat-item {
@@ -378,6 +379,7 @@
 
         /* Modern Course & Book Cards */
         .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
         .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 26px; }
         .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
 
@@ -551,7 +553,7 @@
         .reveal { opacity: 0; transform: translateY(26px); transition: opacity .65s ease, transform .65s ease; }
         .reveal.visible { opacity: 1; transform: translateY(0); }
         @media (max-width: 960px) {
-            .hero-grid, .bento-cats, .grid-4, .grid-3, .grid-2, .stats-box, .footer-grid { grid-template-columns: 1fr; }
+            .hero-grid, .bento-cats, .grid-4, .grid-5, .grid-3, .grid-2, .stats-box, .footer-grid { grid-template-columns: 1fr; }
             .nav-links { display: none; }
             .stat-item { border-right: none;  padding-bottom: 10px; }
         }
@@ -679,41 +681,6 @@
     </div>
 </div>
 
-<section id="about" style="padding:56px 0 24px">
-    <div class="container">
-        <div style="background:#fff;border:1px solid var(--line);border-radius: 10px;padding:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:36px;align-items:center;box-shadow:0 12px 32px rgba(10,23,56,0.05)">
-            <div style="position:relative;border-radius: 10px;overflow:hidden;height:280px">
-                <img src="{{ asset('images/hero-banner.jpg') }}" alt="Exam Pad About Us" style="width:100%;height:100%;object-fit:cover">
-                <div style="position:absolute;bottom:14px;left:14px;background:rgba(10,23,56,0.88);backdrop-filter:blur(8px);color:#fff;padding:8px 14px;border-radius:12px;font-size:13px;font-weight:700">
-                    ১০০% নির্ভরযোগ্য ডিজিটাল প্রস্তুতি
-                </div>
-            </div>
-            <div>
-                <span class="sec-pill">আমাদের সম্পর্কে</span>
-                <h2 style="font-size:28px;font-weight:800;margin-bottom:12px;color:var(--ink)">কেন Exam Pad (Edu Care) সেরা?</h2>
-                <p style="color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:18px">
-                    Exam Pad বাংলাদেশের চাকরিপ্রার্থীদের জন্য তৈরি একটি আধুনিক ও স্মার্ট ডিজিটাল এক্সাম প্ল্যাটফর্ম। অভিজ্ঞ ক্যাডার ও বিষয়ভিত্তিক মেন্টরদের তৈরি প্রশ্ন ব্যাংক, লাইভ মডেল টেস্ট এবং নির্ভুল বিশ্লেষণের মাধ্যমে আমরা আপনার প্রস্তুতিকে করি আরও শক্তিশালী।
-                </p>
-                <div style="display:grid;gap:10px;margin-bottom:22px;font-size:14.5px;font-weight:600;color:var(--ink)">
-                    <div style="display:flex;align-items:center;gap:10px">
-                        <span style="width:22px;height:22px;border-radius:50%;background:rgba(16,185,129,0.14);color:#10b981;display:grid;place-items:center;font-size:12px;font-weight:800">✓</span>
-                        <span>নির্ভুল ও আপডেটেড প্রশ্ন ব্যাংক ও ব্যাখ্যাসহ সমাধান</span>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:10px">
-                        <span style="width:22px;height:22px;border-radius:50%;background:rgba(16,185,129,0.14);color:#10b981;display:grid;place-items:center;font-size:12px;font-weight:800">✓</span>
-                        <span>রিয়েল-টাইম লাইভ মডেল টেস্ট ও মেধাতালিকা</span>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:10px">
-                        <span style="width:22px;height:22px;border-radius:50%;background:rgba(16,185,129,0.14);color:#10b981;display:grid;place-items:center;font-size:12px;font-weight:800">✓</span>
-                        <span>অভিজ্ঞ ক্যাডার ও ব্যাংক অফিসার মেন্টরদের গাইডলাইন</span>
-                    </div>
-                </div>
-                <a href="#plans" class="btn btn-orange">প্যাকেজসমূহ দেখুন →</a>
-            </div>
-        </div>
-    </div>
-</section>
-
 <section id="categories">
     <div class="container">
         <div class="sec-head-center">
@@ -730,17 +697,92 @@
                 ['linear-gradient(135deg,#ef4444,#dc2626)', 'rgba(239,68,68,0.35)', '<svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>'],
             ];
         @endphp
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px">
-            @foreach($categories->take(5) as $idx => $cat)
-                @php $cs = $catStyles[$idx % count($catStyles)]; @endphp
-                <a href="#courses" class="bento-cat" style="text-align:center;align-items:center;padding:30px 20px;border-radius: 10px">
-                    <div style="width:64px;height:64px;border-radius: 10px;background:{{ $cs[0] }};color:#fff;display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 12px 26px {{ $cs[1] }}">
-                        {!! $cs[2] !!}
+        @php
+            $catIconMap = [
+                'bcs' => 'ri-briefcase-4-line',
+                'bank' => 'ri-bank-line',
+                'primary' => 'ri-school-line',
+                'ntrca' => 'ri-building-4-line',
+                'non-cadre' => 'ri-user-star-line',
+                'it-ict' => 'ri-macbook-line',
+                'petrobangla' => 'ri-gas-station-line',
+                'bar-bjs' => 'ri-scales-3-line',
+                'grade-11-20' => 'ri-group-line',
+                'live-exam' => 'ri-live-line',
+                'archive' => 'ri-archive-drawer-line',
+                'model-test' => 'ri-task-line',
+                'question-solve' => 'ri-questionnaire-line',
+                'recent-info' => 'ri-newspaper-line',
+                'current-affairs' => 'ri-global-line',
+                'written-prep' => 'ri-quill-pen-line',
+                'viva-prep' => 'ri-mic-line',
+                'seat-plan' => 'ri-map-pin-user-line',
+                'result' => 'ri-bar-chart-grouped-line',
+                'book-list' => 'ri-book-2-line',
+                'syllabus' => 'ri-book-open-line',
+                'newspaper' => 'ri-article-line',
+            ];
+        @endphp
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px">
+            @foreach($categories as $idx => $cat)
+                @php
+                    $cs = $catStyles[$idx % count($catStyles)];
+                    $ri = $catIconMap[$cat->slug ?? ''] ?? 'ri-award-line';
+                @endphp
+                <a href="#courses" class="bento-cat" style="text-align:center;align-items:center;padding:14px 8px;border-radius:10px">
+                    <div style="width:42px;height:42px;border-radius:10px;background:{{ $cs[0] }};color:#fff;display:grid;place-items:center;margin:0 auto 8px;box-shadow:0 6px 14px {{ $cs[1] }};font-size:20px">
+                        <i class="{{ $ri }}"></i>
                     </div>
-                    <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;color:var(--ink)">{{ $cat->name_en ?? $cat->name_bn }}</h3>
-                    <p style="font-size:13.5px;color:var(--muted);line-height:1.5">{{ $cat->name_bn }} নিয়োগ ও পূর্ণাঙ্গ প্রস্তুতি</p>
+                    <h3 style="font-size:13.5px;font-weight:700;margin:0;color:var(--ink);line-height:1.3">{{ $cat->name_bn }}</h3>
                 </a>
             @endforeach
+        </div>
+    </div>
+</section>
+
+<section id="about" style="padding:56px 0 24px">
+    <div class="container">
+        <div style="background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%);border:1px solid var(--line);border-radius:14px;padding:36px;display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center;box-shadow:0 12px 32px rgba(10,23,56,0.05)">
+            <div>
+                <span class="sec-pill" style="margin-bottom:12px">আমাদের সম্পর্কে</span>
+                <h2 style="font-size:30px;font-weight:800;margin-bottom:14px;line-height:1.25;color:var(--ink)">কেন Exam Pad (Edu Care) সেরা?</h2>
+                <p style="font-size:15.5px;color:var(--muted);line-height:1.75;margin-bottom:22px">
+                    Exam Pad বাংলাদেশের চাকরিপ্রার্থীদের জন্য তৈরি একটি আধুনিক ও স্মার্ট ডিজিটাল এক্সাম প্ল্যাটফর্ম। অভিজ্ঞ ক্যাডার ও বিষয়ভিত্তিক মেন্টরদের তৈরি প্রশ্ন ব্যাংক, লাইভ মডেল টেস্ট এবং নির্ভুল বিশ্লেষণের মাধ্যমে আমরা আপনার প্রস্তুতিকে করি আরও শক্তিশালী।
+                </p>
+                <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:24px">
+                    <div style="display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--ink)">
+                        <span style="width:24px;height:24px;border-radius:50%;background:rgba(16,185,129,0.14);color:#059669;display:grid;place-items:center;font-size:13px">✓</span>
+                        নির্ভুল ও আপডেটেড প্রশ্ন ব্যাংক ও ব্যাখ্যাসহ সমাধান
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--ink)">
+                        <span style="width:24px;height:24px;border-radius:50%;background:rgba(16,185,129,0.14);color:#059669;display:grid;place-items:center;font-size:13px">✓</span>
+                        রিয়েল-টাইম লাইভ মডেল টেস্ট ও মেধাতালিকা
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--ink)">
+                        <span style="width:24px;height:24px;border-radius:50%;background:rgba(16,185,129,0.14);color:#059669;display:grid;place-items:center;font-size:13px">✓</span>
+                        অভিজ্ঞ ক্যাডার ও ব্যাংক অফিসার মেন্টরদের গাইডলাইন
+                    </div>
+                </div>
+                <a href="#plans" class="btn btn-orange" style="padding:12px 26px;font-size:15px">প্যাকেজসমূহ দেখুন →</a>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center;box-shadow:0 4px 14px rgba(10,23,56,0.04)">
+                    <div style="font-size:28px;font-weight:800;color:var(--brand)">১২,৫০০+</div>
+                    <div style="font-size:13px;font-weight:600;color:var(--muted);margin-top:4px">মানসম্মত প্রশ্ন</div>
+                </div>
+                <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center;box-shadow:0 4px 14px rgba(10,23,56,0.04)">
+                    <div style="font-size:28px;font-weight:800;color:#2563eb">৩২০+</div>
+                    <div style="font-size:13px;font-weight:600;color:var(--muted);margin-top:4px">লাইভ মডেল টেস্ট</div>
+                </div>
+                <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center;box-shadow:0 4px 14px rgba(10,23,56,0.04)">
+                    <div style="font-size:28px;font-weight:800;color:#059669">৮,৪০০+</div>
+                    <div style="font-size:13px;font-weight:600;color:var(--muted);margin-top:4px">সক্রিয় শিক্ষার্থী</div>
+                </div>
+                <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center;box-shadow:0 4px 14px rgba(10,23,56,0.04)">
+                    <div style="font-size:28px;font-weight:800;color:#7c3aed">১০০%</div>
+                    <div style="font-size:13px;font-weight:600;color:var(--muted);margin-top:4px">নির্ভুল বিশ্লেষণ</div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
@@ -754,11 +796,18 @@
             </div>
             <a href="#plans" class="see-all">সব বই দেখুন →</a>
         </div>
-        <div class="grid-4">
+        <div class="grid-5">
             @foreach($books as $book)
                 <div class="showcase-card" style="padding:16px">
-                    <div style="position:relative;height:210px;border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:6px 10px 24px rgba(10,23,56,0.14);background:linear-gradient(135deg,#0d2252,#1d6feb)">
-                        <img src="{{ $book->cover_url ?: asset('images/hero-banner-2.jpg') }}" alt="{{ $book->title }}" style="width:100%;height:100%;object-fit:cover">
+                    <div style="position:relative;height:250px;border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:6px 10px 24px rgba(10,23,56,0.14);background:#f1f5f9;display:flex;align-items:center;justify-content:center">
+                        @if($book->cover_url)
+                            <img src="{{ $book->cover_url }}" alt="{{ $book->title }}" style="width:100%;height:100%;object-fit:contain">
+                        @else
+                            <div style="text-align:center;color:#fff;padding:16px">
+                                <div style="font-size:44px;margin-bottom:6px">📘</div>
+                                <div style="font-size:12px;font-weight:700;opacity:.9">{{ \Illuminate\Support\Str::limit($book->title, 28) }}</div>
+                            </div>
+                        @endif
                         <span class="type-pill" style="position:absolute;top:10px;left:10px;color:#059669">প্রিন্ট ও ই-বুক</span>
                         @if($book->discount_price)
                             <span class="disc-badge" style="position:absolute;top:10px;right:10px">-{{ round((($book->price - $book->discount_price) / max(1, $book->price)) * 100) }}%</span>
@@ -1203,17 +1252,7 @@
     }
 
     (function () {
-        const hero = document.getElementById('heroSlider');
-        if (!hero) return;
-        const imgs = [
-            "{{ asset('images/hero-banner.jpg') }}",
-            "{{ asset('images/hero-banner-2.jpg') }}"
-        ];
-        let idx = 0;
-        setInterval(() => {
-            idx = (idx + 1) % imgs.length;
-            hero.style.backgroundImage = `linear-gradient(90deg, rgba(7, 18, 46, 0.88) 0%, rgba(7, 18, 46, 0.55) 55%, rgba(7, 18, 46, 0.25) 100%), url('${imgs[idx]}')`;
-        }, 5000);
+        // Hero background uses clean gradient without banner image
     })();
 </script>
 <div id="videoModal" onclick="if(event.target===this)closeVideoModal()" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(7,18,46,0.78);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px">

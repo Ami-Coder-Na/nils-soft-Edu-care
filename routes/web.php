@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\CircularController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ModuleController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\QuestionController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SettingController;
@@ -12,6 +14,7 @@ use App\Http\Controllers\LandingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/pad-87', fn () => response()->file(base_path('pad-87 (2).html')))->name('pad87');
 Route::get('/guideline/bcs-preparation', [LandingController::class, 'bcsGuide'])->name('guideline.bcs');
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -21,6 +24,18 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware(['admin'])->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+        Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
+        Route::post('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+
+        // Circulars
+        Route::get('/circulars', [CircularController::class, 'index'])->name('circulars.index');
+        Route::get('/circulars/create', [CircularController::class, 'create'])->name('circulars.create');
+        Route::get('/circulars/{circular}', [CircularController::class, 'show'])->name('circulars.show');
+        Route::post('/circulars', [CircularController::class, 'store'])->name('circulars.store');
+        Route::put('/circulars/{circular}', [CircularController::class, 'update'])->name('circulars.update');
+        Route::patch('/circulars/{circular}/toggle', [CircularController::class, 'toggle'])->name('circulars.toggle');
+        Route::delete('/circulars/{circular}', [CircularController::class, 'destroy'])->name('circulars.destroy');
 
         // Questions
         Route::get('/questions', [QuestionController::class, 'index'])->name('questions.index');
