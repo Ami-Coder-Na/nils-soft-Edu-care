@@ -30,9 +30,28 @@ class LandingController extends Controller
             'courses' => 24,
         ];
         $categories = collect([
-            new Fluent(['id' => 1, 'name' => 'BCS Preliminary', 'name_bn' => 'বিসিএস প্রিলিমিনারি', 'slug' => 'bcs', 'icon' => '🎓', 'description' => 'বিসিএস প্রিলি ও লিখিত প্রস্তুতি']),
-            new Fluent(['id' => 2, 'name' => 'Bank Jobs', 'name_bn' => 'ব্যাংক জবস', 'slug' => 'bank', 'icon' => '🏦', 'description' => 'সমন্বিত ব্যাংক ও প্রাইভেট ব্যাংক']),
-            new Fluent(['id' => 3, 'name' => 'Primary Teacher', 'name_bn' => 'প্রাইমারি শিক্ষক', 'slug' => 'primary', 'icon' => '📚', 'description' => 'সহকারী শিক্ষক নিয়োগ প্রস্তুতি']),
+            new Fluent(['id' => 1, 'name' => 'BCS', 'name_bn' => 'বিসিএস', 'slug' => 'bcs']),
+            new Fluent(['id' => 2, 'name' => 'Bank', 'name_bn' => 'ব্যাংক', 'slug' => 'bank']),
+            new Fluent(['id' => 3, 'name' => 'Primary', 'name_bn' => 'প্রাইমারি', 'slug' => 'primary']),
+            new Fluent(['id' => 4, 'name' => 'NTRCA', 'name_bn' => 'এনটিআরসিএ', 'slug' => 'ntrca']),
+            new Fluent(['id' => 5, 'name' => 'Non-Cadre', 'name_bn' => 'নন-ক্যাডার', 'slug' => 'non-cadre']),
+            new Fluent(['id' => 6, 'name' => 'IT/ICT', 'name_bn' => 'আইটি/আইসিটি', 'slug' => 'it-ict']),
+            new Fluent(['id' => 7, 'name' => 'Petrobangla', 'name_bn' => 'পেট্রোবাংলা', 'slug' => 'petrobangla']),
+            new Fluent(['id' => 8, 'name' => 'Bar Council/BJS', 'name_bn' => 'বার কাউন্সিল/বিজেএস', 'slug' => 'bar-bjs']),
+            new Fluent(['id' => 9, 'name' => '11-20 Grade', 'name_bn' => '১১-২০ গ্রেড', 'slug' => 'grade-11-20']),
+            new Fluent(['id' => 10, 'name' => 'Live Exam', 'name_bn' => 'লাইভ পরীক্ষা', 'slug' => 'live-exam']),
+            new Fluent(['id' => 11, 'name' => 'Archive', 'name_bn' => 'আর্কাইভ', 'slug' => 'archive']),
+            new Fluent(['id' => 12, 'name' => 'Model Test', 'name_bn' => 'মডেল টেস্ট', 'slug' => 'model-test']),
+            new Fluent(['id' => 13, 'name' => 'Question Solve', 'name_bn' => 'প্রশ্ন সলভ', 'slug' => 'question-solve']),
+            new Fluent(['id' => 14, 'name' => 'Recent Info', 'name_bn' => 'সাম্প্রতিক তথ্য', 'slug' => 'recent-info']),
+            new Fluent(['id' => 15, 'name' => 'Current Affairs', 'name_bn' => 'কারেন্ট অ্যাফেয়ার্স', 'slug' => 'current-affairs']),
+            new Fluent(['id' => 16, 'name' => 'Written Prep', 'name_bn' => 'লিখিত প্রস্তুতি', 'slug' => 'written-prep']),
+            new Fluent(['id' => 17, 'name' => 'Viva Prep', 'name_bn' => 'ভাইভা প্রস্তুতি', 'slug' => 'viva-prep']),
+            new Fluent(['id' => 18, 'name' => 'Seat Plan', 'name_bn' => 'সিট প্ল্যান', 'slug' => 'seat-plan']),
+            new Fluent(['id' => 19, 'name' => 'Result', 'name_bn' => 'রেজাল্ট', 'slug' => 'result']),
+            new Fluent(['id' => 20, 'name' => 'Book List', 'name_bn' => 'বুক লিস্ট', 'slug' => 'book-list']),
+            new Fluent(['id' => 21, 'name' => 'Syllabus', 'name_bn' => 'সিলেবাস', 'slug' => 'syllabus']),
+            new Fluent(['id' => 22, 'name' => 'Newspaper', 'name_bn' => 'নিউজপেপার', 'slug' => 'newspaper']),
         ]);
         $courses = collect([
             new Fluent(['id' => 1, 'title' => '৪৭তম বিসিএস প্রিলিমিনারি পূর্ণাঙ্গ কোর্স', 'slug' => '47-bcs-preli', 'price' => 1500, 'discount_price' => 990, 'thumbnail' => '/images/hero-banner.jpg', 'image' => '/images/hero-banner.jpg', 'instructor' => 'মোঃ রাশেদুল ইসলাম', 'duration' => '৬ মাস']),
@@ -40,9 +59,11 @@ class LandingController extends Controller
             new Fluent(['id' => 3, 'title' => 'প্রাইমারি শিক্ষক নিয়োগ ক্র্যাশ কোর্স', 'slug' => 'primary-crash', 'price' => 1000, 'discount_price' => 590, 'thumbnail' => '/images/hero-banner.jpg', 'image' => '/images/hero-banner.jpg', 'instructor' => 'নুসরাত জাহান', 'duration' => '৩ মাস']),
         ]);
         $books = collect([
-            new Fluent(['id' => 1, 'title' => 'বিসিএস ডাইজেস্ট ও প্রশ্নব্যাংক', 'author' => 'এডু কেয়ার টিম', 'price' => 450, 'cover' => '/images/hero-banner.jpg', 'image' => '/images/hero-banner.jpg']),
-            new Fluent(['id' => 2, 'title' => 'ব্যাংক ম্যাথ মাস্টার', 'author' => 'তানভীর আহমেদ', 'price' => 320, 'cover' => '/images/hero-banner-2.jpg', 'image' => '/images/hero-banner-2.jpg']),
-            new Fluent(['id' => 3, 'title' => 'প্রাইমারি শর্ট সাজেশন', 'author' => 'নুসরাত জাহান', 'price' => 250, 'cover' => '/images/hero-banner.jpg', 'image' => '/images/hero-banner.jpg']),
+            new Fluent(['id' => 1, 'title' => 'বিসিএস ডাইজেস্ট ও প্রশ্নব্যাংক', 'author' => 'এডু কেয়ার টিম', 'price' => 450, 'discount_price' => 350, 'cover_url' => '/images/books/book-1.jpg']),
+            new Fluent(['id' => 2, 'title' => 'ব্যাংক ম্যাথ মাস্টার', 'author' => 'তানভীর আহমেদ', 'price' => 320, 'discount_price' => 250, 'cover_url' => '/images/books/book-2.jpg']),
+            new Fluent(['id' => 3, 'title' => 'প্রাইমারি শর্ট সাজেশন', 'author' => 'নুসরাত জাহান', 'price' => 250, 'discount_price' => 190, 'cover_url' => '/images/books/book-3.jpg']),
+            new Fluent(['id' => 4, 'title' => 'ইংলিশ গ্রামার ও ভোকাবুলারি', 'author' => 'ড. আরিফুল ইসলাম', 'price' => 420, 'discount_price' => 299, 'cover_url' => '/images/books/book-4.jpg']),
+            new Fluent(['id' => 5, 'title' => 'সাধারণ জ্ঞান ও সাম্প্রতিক বিশ্ব ২০২৬', 'author' => 'এক্সাম প্যাড রিসার্চ টিম', 'price' => 350, 'discount_price' => 240, 'cover_url' => '/images/books/book-5.jpg']),
         ]);
         $circulars = collect([
             new Fluent(['id' => 1, 'title' => 'বাংলাদেশ ব্যাংক সহকারী পরিচালক নিয়োগ বিজ্ঞপ্তি', 'organization' => 'বাংলাদেশ ব্যাংক', 'deadline' => now()->addDays(10), 'published_at' => now()->subDays(5)]),
